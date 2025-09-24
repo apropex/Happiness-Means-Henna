@@ -1,103 +1,114 @@
+//
+
+import { imageChunks } from "@/utils/chunkArrayMaker";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="h-screen w-screen overflow-y-auto bg-black relative">
+      {/* Crimson Core Glow */}
+      <div
+        className="fixed top-0 inset-0 z-0"
+        style={{
+          background:
+            "linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0.6)), radial-gradient(68% 58% at 50% 50%, #c81e3a 0%, #a51d35 16%, #7d1a2f 32%, #591828 46%, #3c1722 60%, #2a151d 72%, #1f1317 84%, #141013 94%, #0a0a0a 100%), radial-gradient(90% 75% at 50% 50%, rgba(228,42,66,0.06) 0%, rgba(228,42,66,0) 55%), radial-gradient(150% 120% at 8% 8%, rgba(0,0,0,0) 42%, #0b0a0a 82%, #070707 100%), radial-gradient(150% 120% at 92% 92%, rgba(0,0,0,0) 42%, #0b0a0a 82%, #070707 100%), radial-gradient(60% 50% at 50% 60%, rgba(240,60,80,0.06), rgba(0,0,0,0) 60%), #050505",
+        }}
+      />
+      {/* Soft vignette to blend edges */}
+      <div
+        className="fixed top-0 inset-0 z-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%)",
+          opacity: 0.95,
+        }}
+      />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* MAIN CONTENT */}
+      <div className="font-sans min-h-screen w-full text-white relative z-50 px-4">
+        <h2 className="text-4xl font-tangerine text-center mt-4 font-bold text-yellow-300">
+          Happiness Means Henna
+        </h2>
+
+        <div className="border-b border-yellow-700 mt-1.5" />
+
+        <div className="grid place-content-center my-10">
+          <Image
+            // src={"/luxury.jpg"}
+            src={"https://i.ibb.co.com/wF7QFBMM/Nishat.jpg"}
+            alt="logo"
+            width={250}
+            height={250}
+            style={{ objectFit: "cover", width: "120px", height: "120px" }}
+            className="rounded-full border border-[#E6AD5F]"
+          />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        <div className="mt-5">
+          <div className="flex items-center justify-center gap-2">
+            <p className="text-3xl">✨</p>
+            <p className="text-center font-bold font-mono">
+              Step into the enchanting world of Happiness Means Henna
+            </p>
+            <p className="text-3xl">✨</p>
+          </div>
+
+          <div className="mt-3 text-center space-y-2">
+            <p>
+              Where tradition meets innovation, and every design tells a story.
+              Our henna artistry blends the elegance of{" "}
+              <span>Arabic, Indian, and Moghul styles</span> with a modern
+              creative twist — delivering designs as unique as you are.
+            </p>
+
+            <p>
+              Using only <span>natural ingredients</span> and our own signature
+              techniques, we ensure your mehndi radiates with rich, long-lasting
+              colour — perfect for making your special moments truly
+              unforgettable.
+            </p>
+
+            <p>
+              Whether it&apos;s a{" "}
+              <span>
+                wedding, mehndi party, hen party, fashion show, or corporate
+                event
+              </span>
+              , Happiness Means Henna brings beauty, artistry, and a personal
+              touch to every occasion.
+            </p>
+
+            <p>
+              From intricate bridal patterns to chic contemporary designs, we
+              create bespoke henna art tailored to your style, needs, and
+              budget.
+            </p>
+
+            <p>
+              Make your moments memorable. Make them magical with Happiness
+              Means Henna.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 my-10 rounded-2xl overflow-hidden">
+          {imageChunks.map((chunk, i) => (
+            <div key={i} className="flex flex-col">
+              {chunk.map((img, x) => (
+                <div key={x} className="relative w-full">
+                  <Image
+                    src={img}
+                    alt={`image ${x}`}
+                    width={220}
+                    height={0}
+                    className="w-full h-auto object-contain border border-yellow-300"
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
